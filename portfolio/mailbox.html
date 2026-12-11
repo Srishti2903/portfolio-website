@@ -129,6 +129,7 @@ a.ctl:hover{background:var(--cherry)}
 .errors{margin:0;font-family:var(--pixel);font-size:16px;color:var(--wine)}
 .errors:empty{display:none}
 .send-row{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.send-row .btn{font-size:15px;min-height:34px;padding:4px 14px;box-shadow:inset -2px -2px 0 rgba(4,54,29,.28),inset 2px 2px 0 rgba(255,255,255,.35),0 3px 0 var(--ink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* make a bouquet */
@@ -290,24 +291,7 @@ a.ctl:hover{background:var(--cherry)}
               <div class="field"><label for="f-email">your email <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
             </div>
 
-            <div class="field" role="group" aria-labelledby="chips-label">
-              <span class="label" id="chips-label">what's on your mind?</span>
-              <div class="chips">
-                <button type="button" class="chip" data-prompt="note" aria-pressed="false">
-                  <svg class="px" viewBox="0 0 8 6" aria-hidden="true"><path fill="#04361D" d="M0 0h8v6H0z"/><path fill="#F0F2D5" d="M1 1h6v4H1z"/><path fill="#EF233C" d="M1 1h1v1H1zM6 1h1v1H6zM2 2h1v1H2zM5 2h1v1H5zM3 3h2v1H3z"/></svg>
-                  leave me a lil note
-                </button>
-                <button type="button" class="chip" data-prompt="day" aria-pressed="false">
-                  <svg class="px" viewBox="0 0 8 8" aria-hidden="true"><path fill="#EF233C" d="M3 0h2v1H3zM3 7h2v1H3zM0 3h1v2H0zM7 3h1v2H7zM1 1h1v1H1zM6 1h1v1H6zM1 6h1v1H1zM6 6h1v1H6z"/><path fill="#97051D" d="M2 2h4v4H2z"/></svg>
-                  how's your day going?
-                </button>
-                <button type="button" class="chip" data-prompt="hyperfixation" aria-pressed="false">
-                  <svg class="px" viewBox="0 0 8 8" aria-hidden="true"><path fill="#EF233C" d="M3 0h2v2H3zM0 2h8v2H0zM1 4h6v1H1zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v2H0zM6 6h2v2H6z"/></svg>
-                  your current hyperfixation
-                </button>
-              </div>
-              <p class="small">hiring? that works too — tell me about the role :)</p>
-            </div>
+            <p class="small">hiring? that works too — tell me about the role :)</p>
 
             <input type="hidden" name="prompt" id="f-prompt">
             <div class="hp" aria-hidden="true"><label for="f-gotcha">leave this empty</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
@@ -429,17 +413,9 @@ a.ctl:hover{background:var(--cherry)}
 
   /* 2 · write */
   const form = $("mail-form"), msg = $("f-msg"), nameEl = $("f-name"), errors = $("errors"), send = $("send");
-  const chips = Array.from(document.querySelectorAll(".chip"));
-  let prompt = "note";
-  function pick(key, fromUser) {
-    prompt = key;
-    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.prompt === key)));
-    msg.placeholder = PROMPTS[key].placeholder;
-    $("f-prompt").value = PROMPTS[key].name;
-    if (fromUser) { track("prompt_select", { prompt_name: PROMPTS[key].name }); msg.focus(); }
-  }
-  chips.forEach((c) => c.addEventListener("click", () => pick(c.dataset.prompt, true)));
-  pick("note", false);
+  const prompt = "note";
+  msg.placeholder = PROMPTS[prompt].placeholder;
+  $("f-prompt").value = PROMPTS[prompt].name;
 
   function validate() {
     const problems = [];
@@ -481,7 +457,7 @@ a.ctl:hover{background:var(--cherry)}
   /* 3 · sent */
   $("again").addEventListener("click", () => {
     form.reset(); errors.textContent = "";
-    pick("note", false);
+    $("f-prompt").value = PROMPTS[prompt].name;
     picks = []; renderBouquet();
     show("seal"); $("seal").focus();
   });
