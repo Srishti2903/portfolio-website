@@ -91,6 +91,8 @@ a.ctl:hover{background:var(--cherry)}
 
 /* envelope */
 .env{position:relative;width:min(460px,100%);aspect-ratio:46/29;perspective:900px}
+/* blush envelope: pink paper, wine lines, green shadow */
+.env{--paper:#FCE4E6;--paper-2:#F6C9CE;--ink:#6B1E2B;--wine:#04361D}
 .env-body{position:absolute;inset:0;z-index:2;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--wine)}
 .flap{position:absolute;left:4px;right:4px;top:4px;height:58.6%;z-index:3;transform-origin:50% 0}
 .flap i{position:absolute;inset:0;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
