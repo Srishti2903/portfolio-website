@@ -68,6 +68,11 @@ a.ctl:hover{background:var(--cherry)}
 .btn:active{transform:translateY(2px);box-shadow:inset 3px 3px 0 rgba(4,54,29,.28),0 2px 0 var(--ink)}
 .btn.cherry{background:var(--cherry);color:var(--paper)}
 .btn.cherry:hover{background:#F23B51;color:var(--paper)}
+/* blush buttons under the mailbox, to match the envelope */
+.links .btn.cherry{--ink:#6B1E2B;background:#FCE4E6;color:#6B1E2B;border-color:#6B1E2B}
+.links .btn.cherry:hover{background:#F6C9CE;color:#6B1E2B}
+.links .btn.cherry svg path{fill:#6B1E2B}
+.links .btn.cherry .in{border-color:#6B1E2B}
 .btn.ink{background:var(--ink);color:var(--paper)}
 .btn.ink:hover{background:#0B4A2A;color:var(--paper)}
 .btn[disabled]{cursor:progress;opacity:.75}
