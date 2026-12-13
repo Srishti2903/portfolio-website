@@ -163,6 +163,8 @@ a.ctl:hover{background:var(--cherry)}
 }
 .flower-side{flex:1 1 200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px 0}
 .sticker{position:relative;width:172px;box-sizing:border-box;transform:rotate(-2deg);background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--wine);padding:16px 6px 8px}
+/* blush bouquet card, to match the envelope */
+.sticker{--paper:#FCE4E6;--paper-2:#F6C9CE;--ink:#6B1E2B;--wine:#04361D;--muted:#8A3A47}
 .sticker .tape{position:absolute;top:-8px;left:50%;width:38px;height:11px;transform:translateX(-50%) rotate(3deg);background:var(--sage);border:2px solid var(--ink);opacity:.9}
 .sticker .heart{position:absolute;right:-8px;bottom:-8px}
 .sticker h3{margin:0 0 2px;text-align:center;font-size:19px;line-height:1;color:var(--heading)}
@@ -190,7 +192,7 @@ a.ctl:hover{background:var(--cherry)}
 .bq-send:disabled{opacity:.45;cursor:not-allowed;transform:none}
 /* phones: the opened bouquet is a wide mint panel, flowers in one row, no title */
 @media (max-width:560px){
-  .sticker{width:100%;background:#CFE6DA;padding:14px 12px 12px;box-shadow:3px 3px 0 var(--wine)}
+  .sticker{width:100%;background:#FCE4E6;padding:14px 12px 12px;box-shadow:3px 3px 0 var(--wine)}
   .sticker .tape,.sticker h3,.sticker .sub{display:none}
   .sticker ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
   .flower{grid-template-columns:1fr;justify-items:center;gap:2px;padding:6px 2px;text-align:center}
