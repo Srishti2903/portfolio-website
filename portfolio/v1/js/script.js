@@ -70,44 +70,8 @@
     else if (desktopMQ.addListener) desktopMQ.addListener(onDesktop);
   }
 
-  /* =========================================================
-     THEME — light / dark
-     The <head> of every page sets data-theme before paint; the toggle
-     (home page only) saves the choice so every page picks it up.
-     ========================================================= */
-  const THEME_KEY = 'sg-theme';
-  const savedTheme = () => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } };
-  function setTheme(t) {
-    root.setAttribute('data-theme', t);
-    document.querySelectorAll('.theme-toggle').forEach((b) => {
-      b.setAttribute('aria-checked', String(t === 'dark'));
-    });
-  }
-  // Animated switches cross-fade a snapshot of the whole page (View Transitions),
-  // so every element changes together in one smooth, GPU-composited fade.
-  // Browsers without it, or visitors who prefer reduced motion, switch instantly.
-  function applyTheme(t, animate) {
-    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animate && document.startViewTransition && !noMotion) {
-      const vt = document.startViewTransition(() => setTheme(t));
-      vt.ready.catch(() => {});   // a quick double-click skips the first fade; that's fine
-    } else {
-      setTheme(t);
-    }
-  }
-  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-  document.querySelectorAll('.theme-toggle').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      applyTheme(next, true);
-    });
-  });
-  // until a visitor picks a theme, follow their device setting live
-  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
-  const onSystemTheme = (e) => { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light', true); };
-  if (darkMQ.addEventListener) darkMQ.addEventListener('change', onSystemTheme);
-  else if (darkMQ.addListener) darkMQ.addListener(onSystemTheme);
+  // light mode only: dark mode was removed
+  root.setAttribute('data-theme', 'light');
 
   // Tap to expand/collapse experience rows on mobile
   document.querySelectorAll('.exp-row--has-tooltip').forEach((row) => {
